@@ -11,6 +11,6 @@ Feature: Login Feature
     Then I should see the error message "<errorMessage>"
 
     Examples:
-      | username        | errorMessage                                                                      |
+      | username        | errorMessage                                                                       |
       | locked_out_user | Epic sadface: Sorry, this user has been locked out.                                |
       | invalid_user    | Epic sadface: Username and password do not match any user in this service          |
