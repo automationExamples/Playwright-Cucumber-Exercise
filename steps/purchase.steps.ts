@@ -25,3 +25,11 @@ Then('I will select finish', async () => {
 Then('I should see the confirmation text {string}', async (expectedText) => {
   await new Purchase(getPage()).validateConfirmationText(expectedText);
 });
+
+Then('I should see the item {string} with price {string}', async (itemName, itemPrice) => {
+  await new Purchase(getPage()).validateItem(itemName, itemPrice);
+});
+
+Then('I should see the item total {string}, tax {string} and total {string}', async (itemTotal, tax, total) => {
+  await new Purchase(getPage()).validateTotals(itemTotal, tax, total);
+});

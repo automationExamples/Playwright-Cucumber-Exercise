@@ -10,6 +10,11 @@ export class Purchase {
     private readonly continueButton: string = 'input[id="continue"]'
     private readonly finishButton: string = 'button[id="finish"]'
     private readonly confirmationText: string = 'h2[data-test="complete-header"]'
+    private readonly itemName: string = 'div[data-test="inventory-item-name"]'
+    private readonly itemPrice: string = 'div[data-test="inventory-item-price"]'
+    private readonly itemTotal: string = 'div[data-test="subtotal-label"]'
+    private readonly tax: string = 'div[data-test="tax-label"]'
+    private readonly total: string = 'div[data-test="total-label"]'
 
     constructor(page: Page) {
         this.page = page;
@@ -38,9 +43,24 @@ export class Purchase {
     }
 
     public async validateConfirmationText(expectedText: string) {
-        const actualText = await this.page.locator(this.confirmationText).textContent({ timeout: 5000 });
+        await this.validateText('confirmation text', this.confirmationText, expectedText)
+    }
+
+    public async validateItem(expectedName: string, expectedPrice: string) {
+        await this.validateText('item name', this.itemName, expectedName)
+        await this.validateText('item price', this.itemPrice, expectedPrice)
+    }
+
+    public async validateTotals(expectedItemTotal: string, expectedTax: string, expectedTotal: string) {
+        await this.validateText('item total', this.itemTotal, `Item total: ${expectedItemTotal}`)
+        await this.validateText('tax', this.tax, `Tax: ${expectedTax}`)
+        await this.validateText('total', this.total, `Total: ${expectedTotal}`)
+    }
+
+    private async validateText(description: string, selector: string, expectedText: string) {
+        const actualText = await this.page.locator(selector).textContent({ timeout: 5000 });
         if (actualText !== expectedText) {
-          throw new Error(`Expected confirmation text to be ${expectedText} but found ${actualText}`);
+          throw new Error(`Expected ${description} to be ${expectedText} but found ${actualText}`);
         }
     }
 }
